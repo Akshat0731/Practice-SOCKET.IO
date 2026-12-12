@@ -17,5 +17,9 @@ io.on("connection",(socket)=>{
     console.log(socket.id);
     socket.on("disconnect",()=>{
         console.log(`${socket.id} is disconnected`)
-    })
+    });
+
+    socket.on("message",(msg)=>{
+        console.log(`${socket.id} says: ${msg}`);
+    });
 });
