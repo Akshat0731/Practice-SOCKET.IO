@@ -36,6 +36,14 @@
             socket.emit("message",input.value);
             input.value = '';
         }
-    })
+    });
+
+    const message = document.getElementById('messages');
+
+    socket.on("message",(msg)=>{
+        const li = document.createElement('li');
+        li.textContent = msg;
+        message.appendChild(li);
+    });
   </script>
 </html>

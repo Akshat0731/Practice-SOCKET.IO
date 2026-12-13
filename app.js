@@ -4,7 +4,7 @@ const {Server} = require("socket.io");
 const path = require("path");
 const app = express();
 const server = createServer(app);
-const io = new Server(server);
+const io = new Server(server,{connectionStateRecovery : {}});
 server.listen(3000,()=>{
     console.log(`app is listening at port: ${3000}`);
 });
@@ -20,6 +20,6 @@ io.on("connection",(socket)=>{
     });
 
     socket.on("message",(msg)=>{
-        console.log(`${socket.id} says: ${msg}`);
+        io.emit("message",msg);
     });
 });
